@@ -10,21 +10,30 @@ This repository tree contains a Flatpak manifest for the https://codeberg.org/ma
 # Make errors fatal, print commands
 set -ex
 
-# Move to the application's root
-cd "$(dirname "$0")/../.."
-
 # Install the required Flatpak runtime and SDK
 flatpak remote-add --user --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
 flatpak install flathub --user org.gnome.Sdk//51 -y
 flatpak install flathub --user org.gnome.Platform//51 -y
+
+# Install Ruffle dependencies
 flatpak install flathub --user org.freedesktop.Sdk.Extension.rust-stable//26.08 -y
 flatpak install flathub --user org.freedesktop.Sdk.Extension.openjdk25//26.08 -y
 flatpak install flathub --user org.freedesktop.Sdk.Extension.llvm23//26.08 -y
 
-# Build the Flathub package
-flatpak-builder --install repo re.fossplant.hammerfest.yaml --user -y
+# Install flatpak-builder-lint
+flatpak install flathub --user org.flatpak.Builder -y
 
-sleep 2
+# Build and install the Flathub package
+rm -rf repo/ build/
+flatpak-builder --install --repo=repo build re.fossplant.hammerfest.yaml --user -y \
+    --compose-url-policy=full --mirror-screenshots-url=https://dl.flathub.org/media
+
+# Run the Flathub linter
+flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest re.fossplant.hammerfest.yaml
+flatpak run --command=flatpak-builder-lint org.flatpak.Builder builddir build
+flatpak run --command=flatpak-builder-lint org.flatpak.Builder repo repo
+
+# Run the application
 flatpak run --user re.fossplant.hammerfest || flatpak run --command=/bin/bash re.fossplant.hammerfest
 ```
 
