@@ -39,9 +39,21 @@ modules:
           tag-pattern: ^v([\d.]+)$
       - ruffle-cargo-sources.yaml
 
+  - name: zenity
+    buildsystem: meson
+    sources:
+      - type: git
+        url: https://gitlab.gnome.org/GNOME/zenity.git
+        tag: 4.2.2
+        commit: c0f30c18e55b6a0cf5c2deb1c7449debb79027dc
+        x-checker-data:
+          type: git
+          tag-pattern: ^([\d.]+)$
+
   # Build loader
 
   - python3-modules.yaml
+  - casilda.yaml
 
   - name: hammerfest-loader
     buildsystem: autotools
@@ -51,8 +63,8 @@ modules:
     sources:
       - type: git
         url: https://codeberg.org/marin-m/hammerfest-loader.git
-        commit: 6e1d6f53c0cd77a2039d91ddc9c245995ced19b7
-        tag: 1.0.4
+        commit: 5cfed481d758ab47b3a506744941863d1c04472a
+        tag: 1.1.0
         x-checker-data:
           type: git
           tag-pattern: ^([\d.]+)$

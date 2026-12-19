@@ -1,0 +1,43 @@
+name: casilda-module
+buildsystem: simple
+build-commands: []
+modules:
+  - name: libseat
+    buildsystem: meson
+    config-opts:
+      - -Dserver=disabled
+      - -Dman-pages=disabled
+    sources:
+      - type: git
+        url: https://git.sr.ht/~kennylevinsen/seatd
+        tag: 0.9.3
+        commit: daa8196e10b180b8b0caeafa8e5f860eb1bd6706
+        x-checker-data:
+          type: git
+          tag-pattern: ^([\d.]+)$
+
+  - name: wlroots
+    builddir: true
+    buildsystem: meson
+    config-opts: []
+    sources:
+      - type: git
+        url: https://gitlab.freedesktop.org/wlroots/wlroots.git
+        tag: 0.20.2
+        commit: d783533489e1f75d6886c2ab5c5960090ef268f8
+        x-checker-data:
+          type: git
+          tag-pattern: ^([\d.]+)$
+
+  - name: casilda
+    builddir: true
+    buildsystem: meson
+    config-opts: []
+    sources:
+      - type: git
+        url: https://gitlab.gnome.org/jpu/casilda.git
+        tag: 1.6.0
+        commit: 47073ac41f7856efc88e3ddbd0bd5b65eebaa7fb
+        x-checker-data:
+          type: git
+          tag-pattern: ^([\d.]+)$
